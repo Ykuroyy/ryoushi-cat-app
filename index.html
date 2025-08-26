@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シュレーディンガーの猫とは？</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic Medium', 'Meiryo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin: 30px 0 15px 0;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #4a5568;
+            font-size: 1.2rem;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1rem;
+        }
+
+        .cat-emoji {
+            font-size: 3rem;
+            text-align: center;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .quiz-section {
+            margin-top: 40px;
+        }
+
+        .question {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .question h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .options li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .options li:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+
+        .options li.selected {
+            border-color: #667eea;
+            background: #e6fffa;
+        }
+
+        .options li.correct {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .options li.incorrect {
+            border-color: #f56565;
+            background: #fff5f5;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border-radius: 10px;
+            color: #2d3748;
+        }
+
+        .timeline {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            border-left: 3px solid #667eea;
+            padding-left: 15px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            left: -7px;
+            top: 5px;
+        }
+
+        .year {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 20px;
+                margin: 10px 0;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .cat-emoji {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🐱 シュレーディンガーの猫とは？</h1>
+            <div class="cat-emoji">🐱📦</div>
+
+            <div class="highlight">
+                <p><strong>シュレーディンガーの猫</strong>は、量子力学の奇妙さを説明するために作られた有名な思考実験です。オーストリアの物理学者エルヴィン・シュレーディンガーが1935年に提案しました。</p>
+            </div>
+
+            <h2>🎭 思考実験の内容</h2>
+            <p>密閉された箱の中に、以下のものが入っているとします：</p>
+            <ul style="margin: 15px 0 15px 30px;">
+                <li><strong>猫（生きている）🐱</strong></li>
+                <li><strong>放射性物質</strong> - 1時間に50%の確率で放射線を出す</li>
+                <li><strong>ガイガーカウンター</strong> - 放射線を検出する装置</li>
+                <li><strong>毒ガス装置</strong> - 放射線を検出すると毒ガスを放出</li>
+            </ul>
+
+            <p>1時間後、箱を開けるまで猫の状態は分からない。量子力学の解釈によると、<strong>猫は「生きている状態」と「死んでいる状態」の両方を同時に持つ</strong>という奇妙なことになります。</p>
+
+            <h2>🔬 量子力学の基本概念</h2>
+            <h3>重ね合わせ（スーパーポジション）</h3>
+            <p>量子の世界では、粒子は複数の状態を同時に持つことができます。例えば、電子のスピンは「上向き」と「下向き」を同時に持つことができます。</p>
+
+            <h3>観測問題</h3>
+            <p>量子系を観測する行為そのものが、システムの状態を変化させてしまいます。観測するまでは、すべての可能な状態が重ね合わさった状態で存在しているのです。</p>
+
+            <h2>🌟 現代の量子技術への影響</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">1980年代</div>
+                    <p>量子暗号の理論的基礎が確立</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2000年代</div>
+                    <p>量子コンピュータの実用化研究が本格化</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2019年</div>
+                    <p>Googleが「量子優位性」を達成したと発表</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2021年</div>
+                    <p>中国が量子通信衛星ネットワークを実用化</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2024年</div>
+                    <p>IBMが1000量子ビット超のコンピュータを発表</p>
+                </div>
+            </div>
+
+            <h2>💡 日常生活との関係</h2>
+            <p>シュレーディンガーの猫は単なる理論ではありません。現在、この量子力学の原理は以下の分野で実用化されています：</p>
+            <ul style="margin: 15px 0 15px 30px;">
+                <li><strong>量子コンピュータ</strong> - 複雑な計算を超高速で処理</li>
+                <li><strong>量子暗号通信</strong> - 絶対に盗聴されない通信技術</li>
+                <li><strong>MRI診断装置</strong> - 医療分野での画像診断</li>
+                <li><strong>GPS衛星</strong> - 位置情報の精密測定</li>
+                <li><strong>レーザー技術</strong> - 通信や製造業で広く活用</li>
+            </ul>
+
+            <div class="highlight">
+                <h3>🚀 2024年最新トピック</h3>
+                <p>最近では、「量子もつれ」を利用した量子インターネットの実現に向けた研究が進んでいます。これが実現すれば、絶対に安全な通信ネットワークが構築可能になると期待されています。</p>
+            </div>
+        </div>
+
+        <div class="card quiz-section">
+            <h2>🎯 理解度チェック！クイズに挑戦</h2>
+            <p>5問のクイズで、あなたの理解度をチェックしてみましょう！</p>
+
+            <div id="quiz-container"></div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="startQuiz()">クイズを開始</button>
+                <button class="btn" onclick="showResults()" style="display: none;" id="results-btn">結果を見る</button>
+                <button class="btn" onclick="resetQuiz()" style="display: none;" id="reset-btn">もう一度挑戦</button>
+            </div>
+
+            <div id="score-display" class="score" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "シュレーディンガーの猫の思考実験を提案したのは誰？",
+                options: [
+                    "アルベルト・アインシュタイン",
+                    "エルヴィン・シュレーディンガー",
+                    "ニールス・ボーア",
+                    "ヴェルナー・ハイゼンベルク"
+                ],
+                correct: 1
+            },
+            {
+                question: "この思考実験が提案されたのはいつ？",
+                options: [
+                    "1925年",
+                    "1930年",
+                    "1935年",
+                    "1940年"
+                ],
+                correct: 2
+            },
+            {
+                question: "量子力学で粒子が複数の状態を同時に持つことを何と呼ぶ？",
+                options: [
+                    "量子もつれ",
+                    "重ね合わせ（スーパーポジション）",
+                    "不確定性原理",
+                    "波動関数の収束"
+                ],
+                correct: 1
+            },
+            {
+                question: "現在実用化されている量子技術はどれ？",
+                options: [
+                    "量子テレポーテーション装置",
+                    "量子タイムマシン",
+                    "MRI診断装置",
+                    "量子重力制御装置"
+                ],
+                correct: 2
+            },
+            {
+                question: "2024年現在、量子コンピュータの最新動向として正しいのは？",
+                options: [
+                    "すでに一般家庭に普及している",
+                    "1000量子ビット超のコンピュータが発表された",
+                    "量子コンピュータの研究は停滞している",
+                    "理論的にのみ存在し、実機は作られていない"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+
+        function startQuiz() {
+            quizStarted = true;
+            currentQuestion = 0;
+            userAnswers = [];
+            document.querySelector('button[onclick="startQuiz()"]').style.display = 'none';
+            document.getElementById('results-btn').style.display = 'none';
+            document.getElementById('reset-btn').style.display = 'none';
+            document.getElementById('score-display').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= quizData.length) {
+                document.getElementById('results-btn').style.display = 'inline-block';
+                return;
+            }
+
+            const question = quizData[currentQuestion];
+            const container = document.getElementById('quiz-container');
+            
+            container.innerHTML = `
+                <div class="question">
+                    <h4>問題 ${currentQuestion + 1}/5: ${question.question}</h4>
+                    <ul class="options">
+                        ${question.options.map((option, index) => 
+                            `<li onclick="selectOption(${index})" data-index="${index}">${option}</li>`
+                        ).join('')}
+                    </ul>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn" onclick="nextQuestion()" id="next-btn" style="display: none;">次の問題</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(selectedIndex) {
+            const options = document.querySelectorAll('.options li');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (index === selectedIndex) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function showResults() {
+            let score = 0;
+            const container = document.getElementById('quiz-container');
+            let resultsHTML = '<h3 style="text-align: center; margin-bottom: 20px;">🎉 クイズ結果</h3>';
+            
+            quizData.forEach((question, qIndex) => {
+                const userAnswer = userAnswers[qIndex];
+                const isCorrect = userAnswer === question.correct;
+                if (isCorrect) score++;
+                
+                resultsHTML += `
+                    <div class="question">
+                        <h4>問題 ${qIndex + 1}: ${question.question}</h4>
+                        <ul class="options">
+                            ${question.options.map((option, oIndex) => {
+                                let className = '';
+                                if (oIndex === question.correct) {
+                                    className = 'correct';
+                                } else if (oIndex === userAnswer && oIndex !== question.correct) {
+                                    className = 'incorrect';
+                                }
+                                return `<li class="${className}">${option}</li>`;
+                            }).join('')}
+                        </ul>
+                        <p style="margin-top: 10px; font-weight: bold; color: ${isCorrect ? '#48bb78' : '#f56565'};">
+                            ${isCorrect ? '✅ 正解!' : '❌ 不正解'}
+                        </p>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = resultsHTML;
+            
+            const scoreDisplay = document.getElementById('score-display');
+            const percentage = Math.round((score / quizData.length) * 100);
+            let message = '';
+            
+            if (percentage >= 80) {
+                message = '🏆 素晴らしい！量子力学の理解度は抜群です！';
+            } else if (percentage >= 60) {
+                message = '👍 よく理解できています！もう少し学習すれば完璧です！';
+            } else if (percentage >= 40) {
+                message = '📚 基本は理解できています。復習してさらに理解を深めましょう！';
+            } else {
+                message = '💪 量子力学は難しい分野です。記事をもう一度読んで挑戦してみてください！';
+            }
+            
+            scoreDisplay.innerHTML = `
+                <div>あなたのスコア: ${score}/${quizData.length} (${percentage}%)</div>
+                <div style="margin-top: 10px;">${message}</div>
+            `;
+            scoreDisplay.style.display = 'block';
+            
+            document.getElementById('results-btn').style.display = 'none';
+            document.getElementById('reset-btn').style.display = 'inline-block';
+        }
+
+        function resetQuiz() {
+            quizStarted = false;
+            currentQuestion = 0;
+            userAnswers = [];
+            document.getElementById('quiz-container').innerHTML = '';
+            document.querySelector('button[onclick="startQuiz()"]').style.display = 'inline-block';
+            document.getElementById('results-btn').style.display = 'none';
+            document.getElementById('reset-btn').style.display = 'none';
+            document.getElementById('score-display').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
